@@ -1,0 +1,13 @@
+{
+  "legacyEditor": false,
+  "livePreview": true,
+  "readLineLength": "编辑区宽度",
+  "showLineNumber": false,
+  "spellcheck": false,
+  "vimMode": false,
+  "newFileLocation": "current",
+  "attachmentFolderPath": "附件",
+  "trashOption": "local",
+  "promptDelete": true,
+  "showUnsupportedFiles": true
+}

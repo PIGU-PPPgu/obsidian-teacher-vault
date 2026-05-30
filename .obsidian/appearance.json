@@ -1,0 +1,5 @@
+{
+  "baseTheme": "light",
+  "cssTheme": "教师主题",
+  "enabledCssSnippets": ["teacher-custom"]
+}

@@ -1,0 +1,299 @@
+/* ============================================
+   教师专用 CSS 主题 — teacher-custom.css
+   柔和配色 · 表格美化 · 标签药丸 · Callout · 打印优化 · MOC 导航
+   ============================================ */
+
+/* ---------- 1. 全局柔和配色 ---------- */
+:root {
+  --teacher-bg: #fafafa;
+  --teacher-card: #ffffff;
+  --teacher-accent: #4a90d9;
+  --teacher-accent-light: rgba(74, 144, 217, 0.12);
+  --teacher-text: #2c2c2c;
+  --teacher-muted: #6b7280;
+  --teacher-border: #e5e7eb;
+  --teacher-tag-bg: #eef2f7;
+  --teacher-tag-text: #4a90d9;
+}
+
+body {
+  background: var(--teacher-bg);
+  color: var(--teacher-text);
+}
+
+/* 卡片风格容器（用于 MOC 等场景） */
+.markdown-preview-view .card,
+.markdown-preview-view .internal-link.card {
+  background: var(--teacher-card);
+  border: 1px solid var(--teacher-border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* ---------- 2. 表格样式美化 ---------- */
+.markdown-preview-view table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--teacher-border);
+  width: 100%;
+}
+
+.markdown-preview-view th {
+  background: var(--teacher-accent-light);
+  font-weight: 600;
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 2px solid var(--teacher-accent);
+}
+
+.markdown-preview-view td {
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--teacher-border);
+}
+
+.markdown-preview-view tr:nth-child(even) td {
+  background: #f5f7fa;
+}
+
+.markdown-preview-view tr:last-child td {
+  border-bottom: none;
+}
+
+.markdown-preview-view tr:hover td {
+  background: var(--teacher-accent-light);
+}
+
+/* ---------- 3. 标签样式（圆角药丸） ---------- */
+.tag,
+.cm-s-obsidian span.cm-hashtag {
+  background: var(--teacher-tag-bg);
+  color: var(--teacher-tag-text);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 0.85em;
+  font-weight: 500;
+  display: inline-block;
+  margin: 1px 2px;
+  border: 1px solid transparent;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.tag:hover,
+.cm-s-obsidian span.cm-hashtag:hover {
+  background: #dde5f0;
+  border-color: var(--teacher-accent);
+}
+
+/* ---------- 4. 任务列表样式 ---------- */
+.markdown-preview-view .task-list-item {
+  position: relative;
+  padding: 4px 0;
+}
+
+.markdown-preview-view .task-list-item-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--teacher-accent);
+  border-radius: 4px;
+  vertical-align: middle;
+  margin-right: 6px;
+  cursor: pointer;
+  position: relative;
+  top: -1px;
+  transition: background 0.2s;
+}
+
+.markdown-preview-view .task-list-item-checkbox[checked] {
+  background: var(--teacher-accent);
+}
+
+.markdown-preview-view .task-list-item-checkbox[checked]::after {
+  content: "✓";
+  color: #fff;
+  font-size: 12px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.markdown-preview-view .task-list-item.is-checked {
+  opacity: 0.55;
+}
+
+.markdown-preview-view .task-list-item.is-checked > span,
+.markdown-preview-view .task-list-item.is-checked > p {
+  text-decoration: line-through;
+  color: var(--teacher-muted);
+}
+
+/* ---------- 5. Callout 样式 ---------- */
+
+/* info — 蓝色 */
+.callout[data-callout="info"] {
+  --callout-color: 74, 144, 217;
+  --callout-icon: lucide-info;
+  border-left: 4px solid #4a90d9;
+  background: rgba(74, 144, 217, 0.08);
+  border-radius: 8px;
+}
+
+/* tip — 绿色 */
+.callout[data-callout="tip"] {
+  --callout-color: 34, 170, 94;
+  --callout-icon: lucide-lightbulb;
+  border-left: 4px solid #22aa5e;
+  background: rgba(34, 170, 94, 0.08);
+  border-radius: 8px;
+}
+
+/* warning — 橙色 */
+.callout[data-callout="warning"] {
+  --callout-color: 230, 150, 30;
+  --callout-icon: lucide-alert-triangle;
+  border-left: 4px solid #e6961e;
+  background: rgba(230, 150, 30, 0.08);
+  border-radius: 8px;
+}
+
+/* example — 紫色 */
+.callout[data-callout="example"] {
+  --callout-color: 140, 90, 200;
+  --callout-icon: lucide-book-open;
+  border-left: 4px solid #8c5ac8;
+  background: rgba(140, 90, 200, 0.08);
+  border-radius: 8px;
+}
+
+/* fail — 红色 */
+.callout[data-callout="fail"] {
+  --callout-color: 220, 60, 60;
+  --callout-icon: lucide-x-circle;
+  border-left: 4px solid #dc3c3c;
+  background: rgba(220, 60, 60, 0.08);
+  border-radius: 8px;
+}
+
+/* ---------- 6. 打印样式优化 ---------- */
+@media print {
+  /* 隐藏侧栏和导航 */
+  .workspace-ribbon,
+  .workspace-split.mod-left-split,
+  .workspace-split.mod-right-split,
+  .workspace-tabs,
+  .nav-header,
+  .side-dock-ribbon,
+  .app-sidebar,
+  .sidebar,
+  .workspace-leaf-resize-handle {
+    display: none !important;
+  }
+
+  .workspace-split.mod-root {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  body {
+    font-size: 12pt;
+    line-height: 1.6;
+    background: #fff;
+  }
+
+  .markdown-preview-view {
+    padding: 0;
+  }
+
+  .markdown-preview-view table {
+    font-size: 10pt;
+  }
+
+  .markdown-preview-view h1 {
+    font-size: 18pt;
+    page-break-after: avoid;
+  }
+
+  .markdown-preview-view h2 {
+    font-size: 15pt;
+    page-break-after: avoid;
+  }
+
+  .markdown-preview-view h3 {
+    font-size: 13pt;
+    page-break-after: avoid;
+  }
+}
+
+/* ---------- 7. MOC 页面导航卡片样式 ---------- */
+/* 使用列表链接模拟卡片导航 */
+.moc-card,
+.markdown-preview-view a.internal-link[href*="MOC"],
+.markdown-preview-view a.internal-link[href*="moc"] {
+  display: inline-block;
+  background: var(--teacher-card);
+  border: 1px solid var(--teacher-border);
+  border-radius: 12px;
+  padding: 12px 20px;
+  margin: 6px 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.markdown-preview-view a.internal-link[href*="MOC"]:hover,
+.markdown-preview-view a.internal-link[href*="moc"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(74, 144, 217, 0.15);
+  border-color: var(--teacher-accent);
+}
+
+/* MOC 区块标题 */
+.markdown-preview-view h1.moc-title,
+.markdown-preview-view h2.moc-title {
+  border-bottom: 2px solid var(--teacher-accent);
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+}
+
+/* ---------- 8. 标签前缀颜色分类 ---------- */
+
+/* 学生档案 — 蓝色 */
+.tag[href^="#学生档案"],
+.cm-s-obsidian span.cm-hashtag:has(> .cm-hashtag-begin-text) {
+}
+.tag[href^="#学生档案"] {
+  background: #e0edfb;
+  color: #2b6cb0;
+  border-color: transparent;
+}
+.tag[href^="#学生档案"]:hover {
+  background: #cddcee;
+  border-color: #2b6cb0;
+}
+
+/* 成绩分析 — 绿色 */
+.tag[href^="#成绩分析"] {
+  background: #daf5e5;
+  color: #1e7a42;
+  border-color: transparent;
+}
+.tag[href^="#成绩分析"]:hover {
+  background: #c4e9d4;
+  border-color: #1e7a42;
+}
+
+/* 家校沟通 — 橙色 */
+.tag[href^="#家校沟通"] {
+  background: #fde8d0;
+  color: #b85c1a;
+  border-color: transparent;
+}
+.tag[href^="#家校沟通"]:hover {
+  background: #f9d9b4;
+  border-color: #b85c1a;
+}

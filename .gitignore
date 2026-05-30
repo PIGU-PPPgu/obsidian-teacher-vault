@@ -1,0 +1,37 @@
+# 忽略 Obsidian 工作区配置（个人偏好）
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+
+# 忽略插件数据（个人数据）
+.obsidian/plugins/*/data.json
+
+# 附件文件夹（个人文件）
+附件/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+~$*
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 用户个人数据（不上传）
+01-班级管理/学生档案/*.md
+!01-班级管理/学生档案/.gitkeep
+01-班级管理/成绩分析/*.md
+!01-班级管理/成绩分析/.gitkeep
+00-Daily/*.md
+!00-Daily/.gitkeep
